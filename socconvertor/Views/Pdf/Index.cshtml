@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Upload PDF";
+}
+
+<h2>Upload a PDF</h2>
+
+<form asp-action="Upload" asp-controller="Pdf" method="post" enctype="multipart/form-data">
+    <input type="file" name="pdfFile" accept=".pdf" />
+    <button type="submit">Upload</button>
+</form>
+
+
+@if (ViewBag.Message != null)
+{
+    <p style="color:red">@ViewBag.Message</p>
+}
+
+@if (ViewBag.SplitFiles != null && ViewBag.SplitFiles.Count > 0)
+{
+    <h3>Generated PDFs:</h3>
+    <ul>
+        @foreach (var file in ViewBag.SplitFiles)
+        {
+            <li><a href="@Url.Content("~/Temp/" + file)" target="_blank">@file</a></li>
+        }
+    </ul>
+}

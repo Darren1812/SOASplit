@@ -1,0 +1,9 @@
+﻿<h3>Generated PDFs:</h3>
+<ul>
+    @foreach (var file in ViewBag.SplitFiles)
+    {
+        <li>
+            <a href="@Url.Action("Download", "Pdf", new { fileName = file })">@file</a>
+        </li>
+    }
+</ul>
